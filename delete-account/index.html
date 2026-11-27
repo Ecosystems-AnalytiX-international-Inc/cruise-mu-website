@@ -216,7 +216,7 @@
           <button type="submit" id="submitBtn" class="btn btn-primary" style="min-width:min(240px, 100%); cursor:pointer;">
             Submit Deletion Request
           </button>
-          <a id="emailFallbackBtn" class="btn btn-outline" href="mailto:privacy@cruise-mu.com?subject=CruisE%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20CruisE%20account%20and%20associated%20personal%20data.%0A%0ARegistered%20Email%3A%20%0APhone%20(optional)%3A%20">
+          <a id="emailFallbackBtn" class="btn btn-outline" href="mailto:admin@cruise-mu.com?subject=CruisE%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20CruisE%20account%20and%20associated%20personal%20data.%0A%0ARegistered%20Email%3A%20%0APhone%20(optional)%3A%20">
             Or Request via Email
           </a>
         </div>
@@ -237,7 +237,7 @@
         <ul class="checks" style="font-size:14px;">
           <li>A verification link has been sent to your registered address to ensure authorized submission.</li>
           <li>Once confirmed, all profile and vehicle records are purged within 30 days.</li>
-          <li>For status inquiries, contact <a href="mailto:privacy@cruise-mu.com">privacy@cruise-mu.com</a> quoting your reference code.</li>
+          <li>For status inquiries, contact <a href="mailto:admin@cruise-mu.com">admin@cruise-mu.com</a> quoting your reference code.</li>
         </ul>
       </div>
     </div>
@@ -286,7 +286,7 @@
       <strong style="color:#fff; font-size:16px; display:block; margin-bottom:6px;">Privacy Officer Contact</strong>
       Ecosystems &amp; AnalytiX International Inc.<br>
       William Carson Crescent, Toronto, Ontario, Canada<br>
-      Email: <a href="mailto:privacy@cruise-mu.com">privacy@cruise-mu.com</a> · General: <a href="mailto:info@cruise-mu.com">info@cruise-mu.com</a>
+      Email: <a href="mailto:admin@cruise-mu.com">admin@cruise-mu.com</a> · General: <a href="mailto:info@cruise-mu.com">info@cruise-mu.com</a>
     </div>
   </div>
 </main>
@@ -309,7 +309,7 @@
 
 <noscript>
   <div style="background:rgba(255,200,0,0.1);border:1px solid #c97800;color:#c97800;padding:14px 18px;border-radius:10px;margin:16px;font-size:15px;text-align:center;">
-    JavaScript is required to submit this form. Alternatively, email your deletion request to <a href="mailto:privacy@cruise-mu.com" style="color:inherit; font-weight:700;">privacy@cruise-mu.com</a>.
+    JavaScript is required to submit this form. Alternatively, email your deletion request to <a href="mailto:admin@cruise-mu.com" style="color:inherit; font-weight:700;">admin@cruise-mu.com</a>.
   </div>
 </noscript>
 
@@ -392,7 +392,7 @@
       .catch(function () {
         if (panel) panel.style.display = 'none';
         if (form) form.style.display = '';
-        showAlert('Network error during verification. Please try again or contact privacy@cruise-mu.com.', true);
+        showAlert('Network error during verification. Please try again or contact admin@cruise-mu.com.', true);
       });
   }
 
@@ -429,7 +429,7 @@
       'Reason: ' + (reason || 'Not specified') + '\n' +
       'Date: ' + new Date().toUTCString()
     );
-    el('emailFallbackBtn').href = 'mailto:privacy@cruise-mu.com?subject=' + mailSubject + '&body=' + mailBody;
+    el('emailFallbackBtn').href = 'mailto:admin@cruise-mu.com?subject=' + mailSubject + '&body=' + mailBody;
 
     fetch(API_BASE + '/account/delete-request', {
       method: 'POST',
@@ -451,14 +451,14 @@
           resetSubmitBtn();
           showAlert(
             (res.data && res.data.message) ||
-            'An error occurred. Please try again or email privacy@cruise-mu.com.',
+            'An error occurred. Please try again or email admin@cruise-mu.com.',
             true
           );
         }
       })
       .catch(function () {
         resetSubmitBtn();
-        showAlert('Network error. Please check your connection and try again, or email privacy@cruise-mu.com.', true);
+        showAlert('Network error. Please check your connection and try again, or email admin@cruise-mu.com.', true);
       });
 
     return false;
